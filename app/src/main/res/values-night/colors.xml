@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Dark Mode Brand & Surface Colors -->
+    <color name="primary_blue">#90CAF9</color>
+    <color name="primary_dark_blue">#1565C0</color>
+    <color name="accent_teal">#69F0AE</color>
+
+    <!-- Neutral Colors -->
+    <color name="background_light">#121212</color>
+    <color name="card_background_light">#1E1E1E</color>
+    <color name="text_primary">#E0E0E0</color>
+    <color name="text_body">#B0BEC5</color>
+    <color name="text_secondary">#90A4AE</color>
+    <color name="border_color">#37474F</color>
+
+    <!-- Status / Card Colors -->
+    <color name="card_membership">#1565C0</color>
+    <color name="card_attendance">#2E7D32</color>
+    <color name="card_workouts">#EF6C00</color>
+    <color name="card_progress">#6A1B9A</color>
+    <color name="card_payments">#00838F</color>
+    <color name="card_profile">#283593</color>
+    <color name="error_red">#EF5350</color>
+
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+</resources>

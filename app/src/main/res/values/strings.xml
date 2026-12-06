@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">FitTrack</string>
+    <string name="welcome_tagline">Smart Gym Management &amp; Fitness Analytics</string>
+    <string name="welcome_subtitle">Manage your workouts, memberships, attendance, progress, and payments seamlessly.</string>
+
+    <!-- Action Buttons -->
+    <string name="btn_login">Sign In</string>
+    <string name="btn_register">Create Account</string>
+    <string name="btn_forgot_password">Forgot Password?</string>
+    <string name="btn_reset_password">Reset Password</string>
+    <string name="btn_send_reset_link">Send Reset Link</string>
+    <string name="btn_submit_registration">Register Now</string>
+    <string name="btn_logout">Log Out</string>
+    <string name="btn_back_to_login">Back to Sign In</string>
+    <string name="btn_profile">View Profile</string>
+
+    <!-- Field Hints -->
+    <string name="hint_email">Email Address</string>
+    <string name="hint_password">Password</string>
+    <string name="hint_full_name">Full Name</string>
+    <string name="hint_phone">Phone Number</string>
+    <string name="hint_confirm_password">Confirm Password</string>
+    <string name="hint_reset_token">Reset Token / OTP Code</string>
+    <string name="hint_new_password">New Password</string>
+    <string name="hint_emergency_contact">Emergency Contact</string>
+
+    <!-- Validation Errors -->
+    <string name="err_email_invalid">Please enter a valid email address</string>
+    <string name="err_password_empty">Password cannot be empty</string>
+    <string name="err_password_length">Password must be at least 6 characters</string>
+    <string name="err_password_mismatch">Passwords do not match</string>
+    <string name="err_name_empty">Please enter your full name</string>
+    <string name="err_token_empty">Reset token code is required</string>
+    <string name="err_field_required">This field is required</string>
+
+    <!-- Headers & Labels -->
+    <string name="title_welcome">Welcome to FitTrack</string>
+    <string name="title_login">Sign In to Your Account</string>
+    <string name="subtitle_login">Enter your credentials to access FitTrack</string>
+    <string name="link_register">Don\'t have an account? Register Now</string>
+    <string name="title_register">Create FitTrack Account</string>
+    <string name="title_forgot_password">Forgot Password</string>
+    <string name="subtitle_forgot_password">Enter your registered email address to receive a password reset code.</string>
+    <string name="link_have_reset_token">Already have a reset code? Reset Password</string>
+    <string name="title_reset_password">Reset Your Password</string>
+    <string name="title_dashboard">FitTrack Dashboard</string>
+    <string name="title_profile">Member Profile</string>
+    <string name="subtitle_dashboard">Select a module to view details</string>
+
+    <!-- Dashboard Module Cards -->
+    <string name="module_membership">Membership</string>
+    <string name="module_membership_desc">Active plan, renewal &amp; duration</string>
+
+    <string name="module_attendance">Attendance</string>
+    <string name="module_attendance_desc">Daily gym check-ins &amp; history</string>
+
+    <string name="module_workouts">Workouts</string>
+    <string name="module_workouts_desc">Exercise plans &amp; trainer sessions</string>
+
+    <string name="module_progress">Progress</string>
+    <string name="module_progress_desc">Fitness tracking &amp; measurements</string>
+
+    <string name="module_payments">Payments</string>
+    <string name="module_payments_desc">Transaction records &amp; receipts</string>
+
+    <!-- Notice Messages for Gaps -->
+    <string name="notice_backend_gap_register">Note: Client side validation passed. Backend registration endpoint (POST /auth/register) requires server configuration.</string>
+    <string name="notice_backend_gap_forgot">Note: Client side validation passed. Backend password recovery endpoint (POST /auth/forgot-password) requires server implementation.</string>
+    <string name="notice_backend_gap_reset">Note: Client side validation passed. Backend password reset endpoint (POST /auth/reset-password) requires server implementation.</string>
+</resources>
