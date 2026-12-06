@@ -69,3 +69,5 @@ A native Android application built using Java and XML layouts, serving as a clie
    ```
 2. Open the project in Android Studio and run on an Android Emulator.
 3. The Android app connects to `http://10.0.2.2:8000/` (the Android Emulator alias for host `127.0.0.1`).
+# FitTrack-Android
+Android Gym Management and Fitness Tracking Application
