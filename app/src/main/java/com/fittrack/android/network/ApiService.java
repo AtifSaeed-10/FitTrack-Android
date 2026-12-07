@@ -1,12 +1,15 @@
 package com.fittrack.android.network;
 
+import com.fittrack.android.network.models.ForgotPasswordRequest;
 import com.fittrack.android.network.models.LoginResponse;
 import com.fittrack.android.network.models.MemberResponse;
 import com.fittrack.android.network.models.MembershipPlanResponse;
+import com.fittrack.android.network.models.MessageResponse;
 import com.fittrack.android.network.models.PaymentResponse;
+import com.fittrack.android.network.models.RegisterRequest;
+import com.fittrack.android.network.models.ResetPasswordRequest;
 import com.fittrack.android.network.models.SubscriptionResponse;
 import com.fittrack.android.network.models.UserResponse;
-import com.fittrack.android.network.models.RegisterRequest;
 
 import java.util.List;
 
@@ -31,6 +34,16 @@ public interface ApiService {
     @POST("auth/register")
     Call<UserResponse> register(
             @Body RegisterRequest request
+    );
+
+    @POST("auth/forgot-password")
+    Call<MessageResponse> forgotPassword(
+            @Body ForgotPasswordRequest request
+    );
+
+    @POST("auth/reset-password")
+    Call<MessageResponse> resetPassword(
+            @Body ResetPasswordRequest request
     );
 
     @GET("auth/me")
