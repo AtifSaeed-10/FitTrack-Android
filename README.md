@@ -1,73 +1,55 @@
-# FitTrack Android Client
+# FitTrack Android Client (Assignment 2 & Assignment 3)
 
-A native Android application built using Java and XML layouts, serving as a client interface for the FitTrack FastAPI backend and PostgreSQL database.
-
----
-
-## 📱 Features & Screens
-
-1. **Welcome Screen (`WelcomeActivity`)**
-   - **Layout**: `ConstraintLayout`
-   - Entry point into the application featuring app branding, tagline, and navigation to Sign In or Registration. Automatically forwards authenticated users directly to the Dashboard.
-
-2. **Login Screen (`LoginActivity`)**
-   - **Layout**: `LinearLayout`
-   - Authenticates users against FastAPI backend (`POST /auth/login`). Parses JWT access token and stores session securely in `SharedPreferences`.
-
-3. **Registration Screen (`RegisterActivity`)**
-   - **Layout**: `ScrollView` wrapping `LinearLayout`
-   - Client-side validation for Name, Email, Phone, and Password. Displays informative feedback explaining backend endpoint status.
-
-4. **Forgot Password Screen (`ForgotPasswordActivity`)**
-   - **Layout**: `ConstraintLayout`
-   - Validates user email address before prompting to enter a reset token.
-
-5. **Reset Password Screen (`ResetPasswordActivity`)**
-   - **Layout**: `ConstraintLayout`
-   - Validates reset token/OTP, new password length, and matching password fields.
-
-6. **Dashboard Screen (`DashboardActivity`)**
-   - **Layout**: `ConstraintLayout` with a 2-column `GridLayout` containing 5 primary module cards:
-     - 💳 **Membership**: Fetches plans (`GET /membership-plans/`) and active subscriptions (`GET /subscriptions/`).
-     - 📅 **Attendance**: Gym check-ins and attendance history.
-     - 🏋️ **Workouts**: Assigned exercise routines and trainer sessions.
-     - 📊 **Progress**: Body composition and fitness milestone analytics.
-     - 💵 **Payments**: Payment history records (`GET /payments/`).
-
-7. **Profile Screen (`ProfileActivity`)**
-   - **Layout**: `ConstraintLayout`
-   - Displays logged-in user details (Name, Email, Role, User ID, JWT Token Status). Features a **Log Out** button that clears the stored session and resets the navigation stack.
+A native Android application built using Java and XML layouts, serving as a client interface for the FitTrack gym management system.
 
 ---
 
-## 🛠️ Architecture & Tech Stack
+## 🚀 Assignment 3 New Features Implemented
 
-- **Language**: Java 11 & XML
+1. **Adapters & RecyclerView**:
+   - Implemented `WorkoutAdapter` (extending `RecyclerView.Adapter<WorkoutAdapter.WorkoutViewHolder>`) to display a dynamic list of fitness workout plans (`item_workout.xml`).
+   - Supports item clicks, long clicks, and popup menu integration.
+
+2. **Data Source Integration**:
+   - Created `WorkoutDataSource` supplying local structured data (categories: Strength, Cardio, Yoga, durations, calories burned, trainers).
+   - Maintained integration with backend REST API endpoints (FastAPI / PostgreSQL) for Authentication (`POST /auth/login`, `GET /auth/me`), Membership Plans (`GET /membership-plans/`), Subscriptions (`GET /subscriptions/`), and Payments (`GET /payments/`).
+
+3. **Menus (Options, Context, & Popup)**:
+   - **Options Menu** (`menu_dashboard.xml`): Toolbar actions for Search Workouts, Refresh Data, Settings, and Log Out.
+   - **Context Menu** (`menu_context.xml`): Long-click on any workout item in the RecyclerView to trigger context actions ("View Details", "Edit Workout", "Delete Workout").
+   - **Popup Menu** (`menu_popup.xml`): Overflow button (three dots) on each workout card item providing quick item-specific options ("Share Workout", "Mark as Favorite", "Quick Info").
+
+4. **Navigation Components (Tabs & Navigation Drawer)**:
+   - **Navigation Drawer** (`DrawerLayout` + `NavigationView`): Accessible via hamburger icon or edge swipe, containing navigation links to Dashboard Overview, Workouts (Adapters), Attendance Records, Payment History, Member Profile, and Log Out.
+   - **Tab Navigation** (`TabLayout`): Integrated into the Workouts module, enabling users to filter exercises across categories ("All Workouts", "Strength", "Cardio", "Yoga").
+
+---
+
+## 📱 Core Application Screens (Assignment 2 & 3)
+
+1. **Welcome Screen (`WelcomeActivity`)**: Branding and entry point forwarding authenticated users to Dashboard.
+2. **Login & Registration Screens (`LoginActivity`, `RegisterActivity`)**: JWT authentication and client-side validation.
+3. **Password Recovery (`ForgotPasswordActivity`, `ResetPasswordActivity`)**: Token/OTP verification flow.
+4. **Dashboard & Navigation Drawer (`DashboardActivity`)**: Central hub combining drawer navigation, toolbar options menu, overview cards, and tabbed workouts.
+5. **Workout Plans Module (`fragment_workouts.xml`)**: RecyclerView powered by `WorkoutAdapter`, `WorkoutDataSource`, and `TabLayout`.
+6. **Member Profile (`ProfileActivity`)**: Account details and session management.
+
+---
+
+## 🛠️ Tech Stack & Architecture
+
+- **Language**: Java 11 & XML Layouts
+- **UI Components**: `RecyclerView`, `ViewPager2`, `TabLayout`, `DrawerLayout`, `NavigationView`, `MaterialCardView`, `MaterialToolbar`.
 - **Minimum SDK**: Android 7.0 (API Level 24) | **Target SDK**: Android 15 (API Level 37)
-- **Package Name**: `com.fittrack.android`
-- **Networking**: Retrofit 2 & Gson Converter
-- **HTTP Client**: OkHttp 3 with Logging Interceptor
-- **Session Security**: `SharedPreferences` (`SessionManager`) handling JWT token storage and logout cleanup without logging credentials.
+- **Networking**: Retrofit 2, Gson Converter, OkHttp Logging Interceptor
+- **Session Management**: `SharedPreferences` (`SessionManager`) handling secure JWT token storage.
 
 ---
 
-## 🔌 FastAPI Backend Endpoints Integrated
-
-- `POST /auth/login`: Authenticates user credentials via FormUrlEncoded data.
-- `GET /auth/me`: Retrieves current user profile details using Bearer authorization.
-- `GET /membership-plans/`: Retrieves available gym membership plans.
-- `GET /subscriptions/`: Retrieves member subscriptions.
-- `GET /payments/`: Retrieves payment transaction records.
-
----
-
-## 🚀 How to Run the App
+## 🚀 How to Run
 
 1. Start your local FastAPI backend:
    ```bash
    uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
    ```
-2. Open the project in Android Studio and run on an Android Emulator.
-3. The Android app connects to `http://10.0.2.2:8000/` (the Android Emulator alias for host `127.0.0.1`).
-# FitTrack-Android
-Android Gym Management and Fitness Tracking Application
+2. Open the project in Android Studio and run on an Android Emulator (`http://10.0.2.2:8000/`).

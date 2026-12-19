@@ -68,4 +68,8 @@
     <string name="notice_backend_gap_register">Note: Client side validation passed. Backend registration endpoint (POST /auth/register) requires server configuration.</string>
     <string name="notice_backend_gap_forgot">Note: Client side validation passed. Backend password recovery endpoint (POST /auth/forgot-password) requires server implementation.</string>
     <string name="notice_backend_gap_reset">Note: Client side validation passed. Backend password reset endpoint (POST /auth/reset-password) requires server implementation.</string>
+
+    <!-- Navigation Drawer Accessibility Strings -->
+    <string name="navigation_drawer_open">Open navigation drawer</string>
+    <string name="navigation_drawer_close">Close navigation drawer</string>
 </resources>
